@@ -1,7 +1,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const tracks=window.TRACKS,available=tracks.filter(t=>t.src);
-const audio=$('audio'),list=$('rows'),rows=new Map();
+const audio=$('audio'),video=$('demoVideo'),list=$('rows'),rows=new Map();
 let current=null,timer;
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const icon=id=>'<svg class="i" aria-hidden="true"><use href="#'+id+'"/></svg>';
@@ -12,14 +12,6 @@ function notify(text){
  $('message').hidden=false;
  timer=setTimeout(()=>$('message').hidden=true,3600);
 }
-$('count').textContent='พร้อมฟัง '+available.length+' เพลง';
-const filters=document.querySelectorAll('[data-view]');
-filters[0].querySelector('b').textContent=tracks.length;
-filters[1].querySelector('b').textContent=available.length;
-filters.forEach(b=>b.onclick=()=>{
- filters.forEach(other=>other.setAttribute('aria-pressed',String(other===b)));
- for(const t of tracks)rows.get(t.id).hidden=b.dataset.view==='ready'&&!t.src;
-});
 tracks.forEach(t=>{
  const row=document.createElement(t.src?'button':'div');
  row.className='row grid'+(t.src?'':' missing')+(t.id===12?' dance':'');
@@ -91,7 +83,9 @@ $('nextBtn').onclick=()=>step(1);
 $('seek').oninput=()=>{if(current&&audio.readyState>=1)audio.currentTime=Number($('seek').value)};
 audio.onloadedmetadata=clock;
 audio.ontimeupdate=clock;
-audio.onplay=audio.onpause=audio.onended=sync;
+audio.onplay=()=>{if(video&&!video.paused)video.pause();sync()};
+audio.onpause=audio.onended=sync;
+if(video)video.onplay=()=>{if(!audio.paused)audio.pause()};
 audio.onerror=()=>{if(current)notify('โหลดเพลงไม่ได้ ลองเปิดอีกครั้ง')};
 $('close').onclick=()=>{
  current=null;audio.pause();audio.removeAttribute('src');audio.load();

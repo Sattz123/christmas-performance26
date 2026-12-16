@@ -11,11 +11,11 @@ const inputs=[
  ['ความทุกข์เข้าสู่โลก',60,'Dream Is Collapsing'],
  ['ปัญหานักเรียน',60,'Fly'],
  ['ปัญหาคนทำงาน',60,'Experience'],
- ['ปัญหาเที่ยวเตร่ เสพติด',60,''],
+ ['ปัญหาเที่ยวเตร่ เสพติด',60,'ปัญหาเที่ยวเตร่ เสพติด'],
  ['ปัญหาฉ้อโกง',60,'The Imitation Game'],
  ['ปัญหาครอบครัว',60,'On the Nature of Daylight'],
  ['ป่วย ตาย',60,'All Gone (No Escape)'],
- ['พระเยซูมาเกิด',120,''],
+ ['พระเยซูมาเกิด',120,'พระเยซูมาเกิด','พระเยซูมาเกิด-new'],
  ['ช่วงเต้น',277,'Above All','เพลงเต้น Above all']
 ];
 const probe=file=>JSON.parse(execFileSync('ffprobe',['-v','error','-select_streams','a:0','-show_entries','stream=codec_name:format=duration','-of','json',file],{encoding:'utf8'}));

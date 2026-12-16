@@ -50,7 +50,10 @@ window.TRACKS = [
   {
     "id": 7,
     "scene": "ปัญหาเที่ยวเตร่ เสพติด",
-    "seconds": 60
+    "seconds": 60,
+    "title": "ปัญหาเที่ยวเตร่ เสพติด",
+    "src": "audio/07.mp3",
+    "duration": 214
   },
   {
     "id": 8,
@@ -79,7 +82,10 @@ window.TRACKS = [
   {
     "id": 11,
     "scene": "พระเยซูมาเกิด",
-    "seconds": 120
+    "seconds": 120,
+    "title": "พระเยซูมาเกิด",
+    "src": "audio/11.mp3",
+    "duration": 157
   },
   {
     "id": 12,
